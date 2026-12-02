@@ -210,8 +210,10 @@ class TestADCPFunctionsUnit(BaseUnitTestCase):
 
         # expected test result values computed from Nrotek provided Matlab code, then run through magnetic declination
         # and correction code in adcp_functions.
-        u_cor = np.array([[-0.0254, -0.0413, -0.0047,  0.0872, -0.0342,  0.1109, -0.0482, 0.0283, -0.0804, -0.0345]])
-        v_cor = np.array([[-0.0046,  0.0222,  0.0541,  0.0815, -0.0145,  0.0372,  0.1068, 0.0006,  0.0074,  0.1268]])
+        # 2026-12-02: u_cor and v_cor updated to the IGRF-14 declination (14.83 deg) now used by
+        # magnetic_declination. The original values used WMM2010 extrapolated to 2025 (14.24 deg).
+        u_cor = np.array([[-0.0254, -0.0411, -0.0042,  0.0881, -0.0343,  0.1112, -0.0471, 0.0283, -0.0803, -0.0332]])
+        v_cor = np.array([[-0.0044,  0.0226,  0.0542,  0.0806, -0.0142,  0.0361,  0.1073, 0.0003,  0.0082,  0.1272]])
         w = np.array([[-0.0336, -0.0032, 0.0097, 0.0326, -0.0047, 0.0017, -0.0125, -0.0134, 0.0049, -0.0430]])
         w_true = np.array([[0.0531, -0.0316, -0.0504, 0.0444, 0.0160, 0.0058, -0.0687, 0.6178, 0.0285, 0.0094]])
 
