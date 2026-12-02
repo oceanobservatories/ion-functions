@@ -47,9 +47,13 @@ class Testpco2FunctionsUnit(BaseUnitTestCase):
         self.therm = np.array([7.3151, 7.4258, 16.2306, 13.8108, 11.3900,
                                9.8019, 8.6674, 8.3345, 8.2458, 8.2014,
                                8.1792, 8.0905, 7.7359, 7.0716])
-        self.pco2 = np.array([fill_value, 609.8626, 394.3221, 351.6737, 321.4986,
-                              324.0670, 339.4317, 358.3335, 388.1735, 436.8431,
-                              481.1713, 566.8172, 607.5355, 685.8555])
+        # pCO2 values updated 2026-12-02 for the Ticket #16104 vendor coefficient
+        # change (2025-09-15) to the temperature correction in pco2_calc_pco2.
+        # Sunburst provided no updated test values, so these are regression
+        # values from the corrected code.
+        self.pco2 = np.array([fill_value, 616.6076, 408.1924, 360.4720, 326.8974,
+                              328.2393, 342.9803, 361.9379, 392.2510, 441.8132,
+                              487.0028, 574.2708, 614.9982, 692.9204])
 
         # parse the data strings
         self.mtype = np.zeros(14)
@@ -98,7 +102,7 @@ class Testpco2FunctionsUnit(BaseUnitTestCase):
 
         ### bulk case ###
         tout = co2func.pco2_thermistor(self.traw, self.sami_bits)
-        pco2out = co2func.pco2_pco2wat(self.mtype, self.light, self.traw,
+        pco2out = co2func.pco2_pco2wat(self.mtype, self.light, tout,
                                        fill_value, fill_value, fill_value, fill_value,
                                        self.calt, self.cala, self.calb, self.calc,
                                        self.a434blnk, self.a620blnk)
@@ -110,7 +114,7 @@ class Testpco2FunctionsUnit(BaseUnitTestCase):
         indx = 0
         for mtype in self.mtype:
             tout = co2func.pco2_thermistor(self.traw[indx], self.sami_bits)
-            pco2out = co2func.pco2_pco2wat(mtype, self.light[indx, :], self.traw[indx],
+            pco2out = co2func.pco2_pco2wat(mtype, self.light[indx, :], tout,
                                            fill_value, fill_value, fill_value, fill_value,
                                            self.calt[indx], self.cala[indx],
                                            self.calb[indx], self.calc[indx],
