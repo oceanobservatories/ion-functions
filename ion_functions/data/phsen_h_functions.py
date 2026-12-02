@@ -351,13 +351,13 @@ def ph_total(vrs_ext, degc, psu, dbar, k0, k2, f):
     cl_total = (0.99889 / 35.453) * (psu / 1.80655) * (1000 / (1000 - 1.005 * psu))
 
     # partial Molal volume of HCl (calculated as Millero 1983)
-    vhcl = 17.85 + 0.1044 * degc - 0.0001316 * degc ** 2
+    vhcl = 17.85 + 0.1044 * degc - 0.001316 * degc ** 2
 
     # Sample ionic strength (calculated as Dickson et al. 2007)
     i = (19.924 * psu) / (1000 - 1.005 * psu)
 
     # Debye-Huckel constant for activity of HCl (calculated as Khoo et al. 1977)
-    adh = 0.0000034286 * degc ** 2 + 0.00067503 * degc + 0.49172143
+    adh = 0.0000034286 * degc ** 2 + 0.00067524 * degc + 0.49172143
 
     # log of the activity coefficient of HCl as a function of temperature
     # (calculated as Khoo et al. 1977)
