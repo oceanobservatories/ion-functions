@@ -7,7 +7,6 @@ Direct Covariance High Power) instrument family.
 """
 
 import numpy as np
-import scipy as sp
 from scipy import integrate
 from scipy import interpolate
 from scipy import signal
@@ -1244,7 +1243,7 @@ def fdc_grv(lat):
     c3 = 0.0000001262
     c4 = 0.0000000007
 
-    x = sp.sin(np.radians(lat))
+    x = np.sin(np.radians(lat))
     xsq = x * x
 
     # Horner's method for calculating polynomials
@@ -1504,14 +1503,14 @@ def fdc_trans(ang_rates, angles):
     vp = ang_rates[1, :]
     wp = ang_rates[2, :]
 
-    u = (up * sp.cos(t) * sp.cos(ps) + vp * (sp.sin(p) * sp.sin(t) *
-         sp.cos(ps) - sp.cos(p) * sp.sin(ps)) + wp * (sp.cos(p) *
-         sp.sin(t) * sp.cos(ps) + sp.sin(p) * sp.sin(ps)))
-    v = (up * sp.cos(t) * sp.sin(ps) + vp * (sp.sin(p) * sp.sin(t) *
-         sp.sin(ps) + sp.cos(p) * sp.cos(ps)) + wp * (sp.cos(p) *
-         sp.sin(t) * sp.sin(ps) - sp.sin(p) * sp.cos(ps)))
-    w = (up * (-sp.sin(t)) + vp * (sp.cos(t) * sp.sin(p)) + wp *
-         (sp.cos(t) * sp.cos(p)))
+    u = (up * np.cos(t) * np.cos(ps) + vp * (np.sin(p) * np.sin(t) *
+         np.cos(ps) - np.cos(p) * np.sin(ps)) + wp * (np.cos(p) *
+         np.sin(t) * np.cos(ps) + np.sin(p) * np.sin(ps)))
+    v = (up * np.cos(t) * np.sin(ps) + vp * (np.sin(p) * np.sin(t) *
+         np.sin(ps) + np.cos(p) * np.cos(ps)) + wp * (np.cos(p) *
+         np.sin(t) * np.sin(ps) - np.sin(p) * np.cos(ps)))
+    w = (up * (-np.sin(t)) + vp * (np.cos(t) * np.sin(p)) + wp *
+         (np.cos(t) * np.cos(p)))
 
     values = np.vstack((u, v, w))
 
@@ -1553,9 +1552,9 @@ def fdc_update(ang_rates, angles):
     vp = ang_rates[1, :]
     wp = ang_rates[2, :]
 
-    u = up + vp * sp.sin(p) * np.tan(t) + wp * sp.cos(p) * np.tan(t)
-    v = 0 + vp * sp.cos(p) - wp * sp.sin(p)
-    w = 0 + vp * sp.sin(p) / sp.cos(t) + wp * sp.cos(p) / sp.cos(t)
+    u = up + vp * np.sin(p) * np.tan(t) + wp * np.cos(p) * np.tan(t)
+    v = 0 + vp * np.cos(p) - wp * np.sin(p)
+    w = 0 + vp * np.sin(p) / np.cos(t) + wp * np.cos(p) / np.cos(t)
 
     values = np.vstack((u, v, w))
     return values
