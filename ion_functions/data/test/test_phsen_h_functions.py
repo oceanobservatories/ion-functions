@@ -204,8 +204,9 @@ class TestPhsenHFunctions(BaseUnitTestCase):
         result = phsen_h_functions.convert_sbe63_thermistor(raw_temperature, therm_ta0, therm_ta1, therm_ta2,
                                                             therm_ta3)
         print(result)
+        # Sea-Bird reports the expected values to 1e-4; allow one unit in that digit
         for x, y in zip(result, expected):
-            self.assertAlmostEqual(x, y, places=4)
+            self.assertAlmostEqual(x, y, delta=1e-4)
 
     def test_convert_ph_voltage_counts(self):
         """

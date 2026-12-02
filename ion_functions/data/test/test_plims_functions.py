@@ -24,18 +24,11 @@ class TestPlimsFunctionsUnit(BaseUnitTestCase):
         # Test the flow_rate function with run_fast = True
         run_fast = np.array([0, 0, 0, 1, 1])
         run_fast_factor = np.array([5.0, 5.0, 5.0, 5.0, 5.0])
-        sample_speed = 20.0
-        sample_volume = 5.0
         expected = np.array([0.25, 0.25, 0.25, 1.25, 1.25])
-        result = plimsfunc.plims_flow_rate(run_fast, run_fast_factor, sample_speed, sample_volume)
+        result = plimsfunc.plims_flow_rate(run_fast, run_fast_factor)
         np.testing.assert_array_equal(result, expected)
 
         # Test the flow_rate function with run_fast = False
-        run_fast = False
-        run_fast_factor = 2.0
-        sample_speed = 20.0
-        sample_volume = 5.0
-        expected = 0.25
-        result = plimsfunc.plims_flow_rate(run_fast, run_fast_factor, sample_speed, sample_volume)
-        self.assertEqual(result, expected)
+        result = plimsfunc.plims_flow_rate(False, 2.0)
+        np.testing.assert_array_equal(result, np.array([0.25]))
 
