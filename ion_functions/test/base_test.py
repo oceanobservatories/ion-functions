@@ -9,6 +9,8 @@
 
 from unittest import TestCase
 
+import numpy as np
+
 
 class BaseUnitTestCase(TestCase):
 
@@ -17,3 +19,14 @@ class BaseUnitTestCase(TestCase):
     # http://www.saltycrane.com/blog/2012/07/how-prevent-nose-unittest-using-docstring-when-verbosity-2/
     def shortDescription(self):
         return None
+
+
+def as_scalar(value):
+    """
+    Return the single element of a size-1 result as a Python scalar.
+
+    Functions called with scalar inputs return 1-element arrays; storing
+    one of those into an element of a preallocated array is deprecated in
+    NumPy 1.25. Raises ValueError if the result has more than one element.
+    """
+    return np.asarray(value).item()

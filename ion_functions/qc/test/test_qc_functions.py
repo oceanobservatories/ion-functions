@@ -227,7 +227,7 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
 
     def test_lrt_wrapper(self):
         t = np.array([3580144703.7555027, 3580144704.7555027, 3580144705.7555027, 3580144706.7555027, 3580144707.7555027, 3580144708.7555027, 3580144709.7555027, 3580144710.7555027, 3580144711.7555027, 3580144712.7555027])
-        pressure = np.random.rand(10) * 2 + 33.0
+        pressure = np.linspace(33.0, 35.0, 10)  # fixed values; random inputs made the upper-bound case flaky
         t_v = ntp_to_month(t)
         dat = t_v + pressure + np.arange(16,26)
         def lim1(p,m):
@@ -606,7 +606,7 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
         usec = doy * 24 * 60 * 60 * 1e6
         #Edited by Craig Risien on 02/12/2014 to fix issue/error using np.timedelta
         #Changed dt = np.datetime64('2012-01-01') + np.timedelta64(usec) to the following:
-        dt1 = np.datetime64('2012-01-01T00:00:00.000000-0000')
+        dt1 = np.datetime64('2012-01-01T00:00:00.000000')  # numpy datetime64 is UTC; no offset suffix
         dt2 = np.array(usec, dtype='timedelta64[us]')
         dt = dt1+dt2
 
