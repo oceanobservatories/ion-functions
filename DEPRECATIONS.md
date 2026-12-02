@@ -6,28 +6,6 @@ should not be used in new code. A future cleanup PR will remove them.
 
 | Module | Function | Reason |
 |---|---|---|
-| `fdc_functions.py` | `fdc_flux_and_wind` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_tmpatur` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_windtur_north` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_windtur_up` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_windtur_west` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_fluxhot` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_fluxmom_alongwind` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_fluxmom_crosswind` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_time_L1` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_time_L2` | Burst assembly incompatible with current data system |
-| `fdc_functions.py` | `fdc_accelsclimode` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_alignwind` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_anglesclimodeyaw` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_despikesimple` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_detrend` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_filtcoef` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_grv` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_process_compass_data` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_quantize_data` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_sonic` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_trans` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
-| `fdc_functions.py` | `fdc_update` | Burst assembly incompatible with current data system; not decorated, internal-only helper |
 | `hyd_functions.py` | `hyd_bb_acoustic_pwaves` | Pipeline never implemented |
 | `hyd_functions.py` | `hyd_lf_acoustic_pwaves` | Pipeline never implemented |
 | `obs_functions.py` | `obs_bb_ground_velocity` | Pipeline never implemented |

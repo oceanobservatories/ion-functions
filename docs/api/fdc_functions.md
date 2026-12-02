@@ -1,10 +1,12 @@
 # FDC Functions
 
-!!! note "All Functions Deprecated"
+!!! note "Not Used in OOI Data Production"
     These functions were used to process data from the FDCHP instrument. They
     are no longer in use because the OOI data system assembles instrument
     bursts in a way that is incompatible with this processing pipeline. They
     are retained for reference but are no longer used in OOI data production.
+    They remain valid for properly assembled FDCHP bursts processed outside
+    the OOI data system.
     The FDCHP products in the `fdchp_a_dcl_instrument` stream are computed
     onboard the instrument and reported directly.
 

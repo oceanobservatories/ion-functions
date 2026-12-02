@@ -11,10 +11,7 @@ from scipy import integrate
 from scipy import interpolate
 from scipy import signal
 
-from ion_functions import deprecated
 
-
-@deprecated
 def fdc_tmpatur(timestamp, sonicT):
     """
     OOI single-product wrapper for TMPATUR_L1, sonic temperature [degC].
@@ -69,7 +66,6 @@ def fdc_tmpatur(timestamp, sonicT):
     return Ts
 
 
-@deprecated
 def fdc_windtur_north(timestamp, sonicU, sonicV, sonicW, heading,
                       rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -136,7 +132,6 @@ def fdc_windtur_north(timestamp, sonicU, sonicV, sonicW, heading,
     return wind_north
 
 
-@deprecated
 def fdc_windtur_up(timestamp, sonicU, sonicV, sonicW, heading,
                    rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -203,7 +198,6 @@ def fdc_windtur_up(timestamp, sonicU, sonicV, sonicW, heading,
     return wind_up
 
 
-@deprecated
 def fdc_windtur_west(timestamp, sonicU, sonicV, sonicW, heading,
                      rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -270,7 +264,6 @@ def fdc_windtur_west(timestamp, sonicU, sonicV, sonicW, heading,
     return wind_west
 
 
-@deprecated
 def fdc_fluxhot(timestamp, sonicU, sonicV, sonicW, sonicT, heading,
                 rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -334,7 +327,6 @@ def fdc_fluxhot(timestamp, sonicU, sonicV, sonicW, sonicT, heading,
     return fluxhot
 
 
-@deprecated
 def fdc_fluxmom_alongwind(timestamp, sonicU, sonicV, sonicW, heading,
                           rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -397,7 +389,6 @@ def fdc_fluxmom_alongwind(timestamp, sonicU, sonicV, sonicW, heading,
     return fluxmom_along
 
 
-@deprecated
 def fdc_fluxmom_crosswind(timestamp, sonicU, sonicV, sonicW, heading,
                           rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -460,7 +451,6 @@ def fdc_fluxmom_crosswind(timestamp, sonicU, sonicV, sonicW, heading,
     return fluxmom_cross
 
 
-@deprecated
 def fdc_time_L1(timestamp):
     """
     Computes TIME_L1-AUX, the timestamps associated with the L1 wind
@@ -508,7 +498,6 @@ def fdc_time_L1(timestamp):
     return time_L1
 
 
-@deprecated
 def fdc_time_L2(timestamp):
     """
     Computes TIME_L2-AUX, the timestamps associated with the L2 flux
@@ -558,7 +547,6 @@ def fdc_time_L2(timestamp):
     return time_L2
 
 
-@deprecated
 def fdc_flux_and_wind(timestamp, sonicU, sonicV, sonicW, sonicT, heading,
                       rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
