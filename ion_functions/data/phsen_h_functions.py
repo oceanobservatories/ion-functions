@@ -383,7 +383,7 @@ def dissolved_oxygen(raw_oxygen_phase, thermistor, pressure, salinity,
 
     # Unit calculations to convert from ml/l to umol/kg
     absolute_salinity = gsw.SA_from_SP(salinity, pressure, lon, lat)
-    conservative_temp = gsw.CT_from_t(salinity, temperature, pressure)
+    conservative_temp = gsw.CT_from_t(absolute_salinity, temperature, pressure)
     pref = 0
     potential_density = gsw.rho(absolute_salinity, conservative_temp, pref)
 
