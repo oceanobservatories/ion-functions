@@ -179,6 +179,11 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
     size_24h_minus_1 = 89.0
     idx_24h = np.around(np.linspace(0.0, size_24h_minus_1, 16)).astype(int)
 
+    # predicted tide at the 15 s bin times; required input to the BOTSFLU functions since
+    # Issue #14747 (2022), which moved the tide lookup out of calc_meandepth_plus
+    time15s = prsfunc.prs_botsflu_time15s(ss1900, botpres)
+    predtide = prsfunc.prs_botsflu_predtide(time15s)
+
     ### ########################## ###################################################
     ### BOTTILT DATA PRODUCT TESTS ###################################################
     ### ########################## ###################################################
@@ -551,7 +556,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                     -1510.8154, -1510.8588, -1510.8562, -1510.9655, -1512.7381,
                                     -1513.2261, -1513.1438, -1513.1528, -1513.0736, -1513.0669])
 
-        meandepth = prsfunc.prs_botsflu_meandepth(self.ss1900, self.botpres)
+        meandepth = prsfunc.prs_botsflu_meandepth(self.ss1900, self.botpres, self.predtide)
         calc = meandepth[self.idx_15s]
         np.testing.assert_allclose(calc, xpctd_meandepth, rtol=0, atol=1.e-4)
 
@@ -566,7 +571,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                    0.05080,  0.01794,  0.04610, -0.00838, -0.06690,
                                    -0.02708, -0.06918,  0.03318, -0.01891,  0.04748])
 
-        b_5minrate = prsfunc.prs_botsflu_5minrate(self.ss1900, self.botpres)
+        b_5minrate = prsfunc.prs_botsflu_5minrate(self.ss1900, self.botpres, self.predtide)
         calc = b_5minrate[self.idx_15s]
         np.testing.assert_allclose(calc, xpctd_5minrate, rtol=0, atol=1.e-4)
 
@@ -581,7 +586,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                     3.08025,  0.57874,  1.32764, -1.17460, -1.70137,
                                     -1.36129,  0.04627,  1.13735, -0.30540,  np.nan])
 
-        b_10minrate = prsfunc.prs_botsflu_10minrate(self.ss1900, self.botpres)
+        b_10minrate = prsfunc.prs_botsflu_10minrate(self.ss1900, self.botpres, self.predtide)
         calc = b_10minrate[self.idx_15s]
         np.testing.assert_allclose(calc, xpctd_10minrate, rtol=0, atol=1.e-4)
 
@@ -598,7 +603,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                    -1510.8378, -1510.8279, -1510.8530, -1512.2859,
                                    -1513.2018, -1513.1660, -1513.1128, -1513.0478])
         dday_coverage = 0.0  # if a bin contains at least one non-Nan value, bin value!=nan
-        daydepth = prsfunc.prs_botsflu_daydepth(self.ss1900, self.botpres, dday_coverage)
+        daydepth = prsfunc.prs_botsflu_daydepth(self.ss1900, self.botpres, self.predtide, dday_coverage)
         calc = daydepth[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_daydepth, rtol=0, atol=1.e-4)
 
@@ -608,7 +613,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                    -1510.8378, -1510.8279, -1510.8530, -1512.2859,
                                    -1513.2018, -1513.1660, -1513.1128, np.nan])
         dday_coverage = 0.9  # binvalue is nan unless >= 90% of the bin values are good.
-        daydepth = prsfunc.prs_botsflu_daydepth(self.ss1900, self.botpres, dday_coverage)
+        daydepth = prsfunc.prs_botsflu_daydepth(self.ss1900, self.botpres, self.predtide, dday_coverage)
         calc = daydepth[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_daydepth, rtol=0, atol=1.e-4)
 
@@ -618,7 +623,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                    -1510.8596, -1510.8354, -1510.8791, -1510.8807,
                                    -1510.8378, -1510.8279, -1510.8530, -1512.2859,
                                    -1513.2018, -1513.1660, -1513.1128, np.nan])
-        daydepth = prsfunc.prs_botsflu_daydepth(self.ss1900, self.botpres)
+        daydepth = prsfunc.prs_botsflu_daydepth(self.ss1900, self.botpres, self.predtide)
         calc = daydepth[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_daydepth, rtol=0, atol=1.e-4)
 
@@ -641,7 +646,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                   7.8316, 38.7091, 57.6564, -407.2349,
                                   -3024.1664, -4291.1577, -3982.1142, -2118.0963])
         b_4wkrate = prsfunc.prs_botsflu_4wkrate(
-            self.ss1900, self.botpres, dday_coverage, rate_coverage)
+            self.ss1900, self.botpres, self.predtide, dday_coverage, rate_coverage)
         calc = b_4wkrate[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_4wkrate, rtol=0, atol=1.e-4)
 
@@ -653,7 +658,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                   7.8316, 38.7091, 57.6564, -407.2349,
                                   -3024.1664, -4291.1577, -3982.1142, -2118.0963])
         b_4wkrate = prsfunc.prs_botsflu_4wkrate(
-            self.ss1900, self.botpres, dday_coverage, rate_coverage)
+            self.ss1900, self.botpres, self.predtide, dday_coverage, rate_coverage)
         calc = b_4wkrate[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_4wkrate, rtol=0, atol=1.e-4)
 
@@ -665,7 +670,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                   7.8316, 38.7091, 57.6564, -407.2349,
                                   -3024.1664, -4291.1577, -3982.1142, -2276.7628])
         b_4wkrate = prsfunc.prs_botsflu_4wkrate(
-            self.ss1900, self.botpres, dday_coverage, rate_coverage)
+            self.ss1900, self.botpres, self.predtide, dday_coverage, rate_coverage)
         calc = b_4wkrate[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_4wkrate, rtol=0, atol=1.e-4)
 
@@ -674,7 +679,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                   np.nan, 63.2291, 0.4971, -23.6372,
                                   7.8316, 38.7091, 57.6564, -407.2349,
                                   -3024.1664, -4291.1577, -3982.1142, -2276.7628])
-        b_4wkrate = prsfunc.prs_botsflu_4wkrate(self.ss1900, self.botpres)
+        b_4wkrate = prsfunc.prs_botsflu_4wkrate(self.ss1900, self.botpres, self.predtide)
         calc = b_4wkrate[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_4wkrate, rtol=0, atol=1.e-4)
 
@@ -697,7 +702,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                   np.nan, np.nan, 35.7686, -90.1254,
                                   -882.7773, -1506.2385, -1921.8774, -2120.7657])
         b_8wkrate = prsfunc.prs_botsflu_8wkrate(
-            self.ss1900, self.botpres, dday_coverage, rate_coverage)
+            self.ss1900, self.botpres, self.predtide, dday_coverage, rate_coverage)
         calc = b_8wkrate[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_8wkrate, rtol=0, atol=1.e-4)
 
@@ -709,7 +714,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                   28.7563, 32.6131, 35.7686, -90.1254,
                                   -882.7773, -1506.2385, -1921.8774, -2120.7657])
         b_8wkrate = prsfunc.prs_botsflu_8wkrate(
-            self.ss1900, self.botpres, dday_coverage, rate_coverage)
+            self.ss1900, self.botpres, self.predtide, dday_coverage, rate_coverage)
         calc = b_8wkrate[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_8wkrate, rtol=0, atol=1.e-4)
 
@@ -721,7 +726,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                   26.1114, 30.4322, 31.6141, -113.8871,
                                   -882.7773, -1506.2385, -1921.8774, -2150.3933])
         b_8wkrate = prsfunc.prs_botsflu_8wkrate(
-            self.ss1900, self.botpres, dday_coverage, rate_coverage)
+            self.ss1900, self.botpres, self.predtide, dday_coverage, rate_coverage)
         calc = b_8wkrate[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_8wkrate, rtol=0, atol=1.e-4)
 
@@ -730,7 +735,7 @@ class TestPRSFunctionsUnit(BaseUnitTestCase):
                                   np.nan, np.nan, np.nan, np.nan,
                                   26.1114, 30.4322, 31.6141, -113.8871,
                                   -882.7773, -1506.2385, -1921.8774, -2150.3933])
-        b_8wkrate = prsfunc.prs_botsflu_8wkrate(self.ss1900, self.botpres)
+        b_8wkrate = prsfunc.prs_botsflu_8wkrate(self.ss1900, self.botpres, self.predtide)
         calc = b_8wkrate[self.idx_24h]
         np.testing.assert_allclose(calc, xpctd_8wkrate, rtol=0, atol=1.e-4)
 
