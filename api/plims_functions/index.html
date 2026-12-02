@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://oceanobservatories.github.io/ion-functions/api/plims_functions/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>PLIMS Functions - ion-functions</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../assets/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "PLIMS Functions";
+        var mkdocs_page_input_path = "api/plims_functions.md";
+        var mkdocs_page_url = "/ion-functions/api/plims_functions/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../..">
+          <img src="../../assets/NSF-OOI-RGB.png" class="logo" alt="Logo"/>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING/">Contributing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../data_products/">Data Product Levels</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../calibrations/">Calibration Coefficients</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../using-ooi-data/">Using These Functions with OOI Data</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../function_types/">Function Types</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Instrument Notes</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../seaphox/">Deep SeapHOx V2</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../zpls/">Bioacoustic Sonar (ZPLS)</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Instrument Families</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../co2_functions/">CO2 Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ph_functions/">pH Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ctd_functions/">CTD Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../do2_functions/">DO2 Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fdc_functions/">FDC Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../flo_functions/">FLO Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../met_functions/">MET Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nit_functions/">NIT Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../opt_functions/">OPT Functions</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">PLIMS Functions</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#background">Background</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#primary-sources">Primary Sources</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#flowrt_l1-sample-flow-rate">FLOWRT_L1 -- Sample Flow Rate</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#core-functions">Core Functions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#references">References</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../prs_functions/">PRS Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sfl_functions/">SFL Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../vel_functions/">VEL Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../adcp_functions/">ADCP Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wav_functions/">WAV Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../generic_functions/">Generic Functions</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Quality Control</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../qc_functions/">QC Functions</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Inactive Families</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../hyd_functions/">HYD Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../msp_functions/">MSP Functions</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../obs_functions/">OBS Functions</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">ion-functions</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Instrument Families</li>
+      <li class="breadcrumb-item active">PLIMS Functions</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="plims-functions">PLIMS Functions</h1>
+<h2 id="background">Background</h2>
+<p>The Ocean Observatories Initiative deploys a McLane Labs Imaging FlowCytobot (IFCB) as its Plankton Imaging System
+(PLIMS). The instrument is mounted at 7 m depth on the Near Surface Instrument Frame (NSIF) of the Central Surface
+Mooring at the Pioneer MAB Array.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Hardware</th>
+<th>Platform</th>
+<th>Designator Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLIMS-A</td>
+<td>McLane Labs Imaging FlowCytobot (IFCB)</td>
+<td>Pioneer MAB Central Surface Mooring, NSIF (7 m)</td>
+<td>Plankton Imaging System</td>
+</tr>
+</tbody>
+</table>
+<p>The IFCB creates three files for each sample, sharing the name <code>D[yyyymmdd]T[hhmmss]_IFCB[instrument_number]</code>:</p>
+<ul>
+<li>a header file (<code>.hdr</code>) with the instrument settings and a key to the format of the <code>.adc</code> file;</li>
+<li>an analog-to-digital converter file (<code>.adc</code>) with the data from the instrument sensors; and</li>
+<li>a region-of-interest file (<code>.roi</code>) with all the image data from the sample, stored as a binary stream.</li>
+</ul>
+<p>Because of satellite telemetry bandwidth constraints, only the <code>.hdr</code> and <code>.adc</code> files are telemetered; the <code>.roi</code>
+image files are available only after the instrument is recovered. The telemetered files provide diagnostic data and
+metadata during the deployment.</p>
+<p><code>plims_functions.py</code> computes one data product, FLOWRT_L1. The other PLIMS data products are either parsed directly
+from the header file or computed by the OOI data system from simple expressions defined in the OOI preload database,
+not by ION Functions:</p>
+<table>
+<thead>
+<tr>
+<th>Data Product</th>
+<th>Units</th>
+<th>Description</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HUMIDI_L1</td>
+<td>percent</td>
+<td>Humidity within the instrument pressure housing</td>
+<td>Parsed from the header file</td>
+</tr>
+<tr>
+<td>TRGSEL_L1</td>
+<td></td>
+<td>Trigger selection: 2 to trigger on chlorophyll only (PMT B), 3 to trigger on both scattering and chlorophyll (PMT A and PMT B)</td>
+<td>Parsed from the header file</td>
+</tr>
+<tr>
+<td>SAMTIM_L1</td>
+<td>seconds since 1900-01-01</td>
+<td>Instrument time at the start of the sample run</td>
+<td>Parsed from the header file</td>
+</tr>
+<tr>
+<td>LOOKTI_L1</td>
+<td>s</td>
+<td>Cumulative time spent capturing images during the sample run</td>
+<td>Preload expression</td>
+</tr>
+<tr>
+<td>FLOWRT_L1</td>
+<td>mL min-1</td>
+<td>Sample flow rate</td>
+<td><code>plims_flow_rate</code></td>
+</tr>
+<tr>
+<td>VOLANA_L2</td>
+<td>mL</td>
+<td>Volume of sample analyzed during the run time</td>
+<td>Preload expression</td>
+</tr>
+<tr>
+<td>ROIPML_L2</td>
+<td>counts mL-1</td>
+<td>Number of regions of interest (ROIs) recorded per mL of sample analyzed</td>
+<td>Preload expression</td>
+</tr>
+</tbody>
+</table>
+<p>This page documents the algorithm used to compute FLOWRT_L1 and how it feeds the other derived PLIMS products. For
+locating the L0 inputs, see <a href="../../using-ooi-data/">Using These Functions with OOI Data</a>.</p>
+<h3 id="primary-sources">Primary Sources</h3>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1341-00850</td>
+<td>OOI (2026). Data Product Specification: PLIMS, Version 0-06. Document Control Number 1341-00850. (Not publicly posted.)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="flowrt_l1-sample-flow-rate">FLOWRT_L1 -- Sample Flow Rate</h3>
+<p>FLOWRT_L1 is the rate at which the IFCB injects sample (mL min<span class="arithmatex">\(^{-1}\)</span>). The inputs are instrument settings reported
+in the header file, not calibration coefficients.</p>
+<h4 id="flowrt_l1-algorithm">FLOWRT_L1 Algorithm</h4>
+<p>The standard injection rate is 0.25 mL min<span class="arithmatex">\(^{-1}\)</span>. When the instrument is set to run fast (<code>runSampleFast</code>), the
+standard rate is multiplied by the run fast factor (<code>RunFastFactor</code>):</p>
+<div class="arithmatex">\[\text{FLOWRT} = 0.25 \times f\]</div>
+<p>where <span class="arithmatex">\(f\)</span> is the run fast factor when run fast is set, and 1 otherwise. Per DPS 1341-00850, run fast is always set
+when sampling.</p>
+<h4 id="data-product-chain">Data Product Chain</h4>
+<p>FLOWRT_L1 is one step in the chain that produces the volume analyzed and the ROI concentration. The other steps are
+computed by the OOI data system, as specified in DPS 1341-00850:</p>
+<div class="arithmatex">\[\text{LOOKTI} = t_{run} - t_{inhibit}\]</div>
+<div class="arithmatex">\[\text{VOLANA} = \frac{\text{LOOKTI} \times \text{FLOWRT}}{60}\]</div>
+<div class="arithmatex">\[\text{ROIPML} = \frac{N_{roi}}{\text{VOLANA}}\]</div>
+<p>where <span class="arithmatex">\(t_{run}\)</span> is the run time (s), <span class="arithmatex">\(t_{inhibit}\)</span> is the inhibit time (s), and <span class="arithmatex">\(N_{roi}\)</span> is the number of ROIs
+recorded in the sample, all reported in the IFCB header and <code>.adc</code> files. The volume analyzed is usually less than
+the volume sampled (typically 5 mL).</p>
+<hr />
+<h2 id="core-functions">Core Functions</h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="ion_functions.data.plims_functions.plims_flow_rate" class="doc doc-heading">
+            <code class="highlight language-python">plims_flow_rate(run_fast, run_fast_factor)</code>
+
+</h4>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Compute the PLIMS sample flow rate (FLOWRT_L1).</p>
+<p>The Imaging FlowCytobot injects sample at a standard rate of
+0.25 mL/min. When the instrument is set to run fast, the standard
+rate is multiplied by the run fast factor.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>run_fast</code></b>
+                  (<code>array_like</code>)
+              –
+              <div class="doc-md-description">
+                <p>Run fast setting (runSampleFast, from the IFCB header file);
+True or nonzero when the sampling speed is increased by the run
+fast factor.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>run_fast_factor</code></b>
+                  (<code>array_like</code>)
+              –
+              <div class="doc-md-description">
+                <p>Factor multiplied by the standard injection rate when run_fast
+is set (RunFastFactor, from the IFCB header file).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+<b><code>flow_rate</code></b>(                  <code>ndarray</code>
+)              –
+              <div class="doc-md-description">
+                <p>Sample flow rate (FLOWRT_L1) [mL min-1].</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>ion_functions/data/plims_functions.py</code></summary>
+              <pre class="highlight"><code class="language-python">def plims_flow_rate(run_fast, run_fast_factor):
+    """
+    Compute the PLIMS sample flow rate (FLOWRT_L1).
+
+    The Imaging FlowCytobot injects sample at a standard rate of
+    0.25 mL/min. When the instrument is set to run fast, the standard
+    rate is multiplied by the run fast factor.
+
+    Parameters
+    ----------
+    run_fast : array_like
+        Run fast setting (runSampleFast, from the IFCB header file);
+        True or nonzero when the sampling speed is increased by the run
+        fast factor.
+    run_fast_factor : array_like
+        Factor multiplied by the standard injection rate when run_fast
+        is set (RunFastFactor, from the IFCB header file).
+
+    Returns
+    -------
+    flow_rate : ndarray
+        Sample flow rate (FLOWRT_L1) [mL min-1].
+    """
+    run_fast = np.atleast_1d(run_fast).astype(bool)
+    base_flow_rate = 0.25
+
+    return base_flow_rate * np.where(run_fast, run_fast_factor, 1)</code></pre>
+            </details>
+    </div>
+
+</div><h4 id="history">History</h4>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Author</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-02-04</td>
+<td>Joffrey Peters</td>
+<td>Initial code</td>
+</tr>
+<tr>
+<td>2026-10-30</td>
+<td>Samuel Dahlberg</td>
+<td>Removed sample speed and sample volume from the calculation (Redmine #16237)</td>
+</tr>
+<tr>
+<td>2026-11-16</td>
+<td>Christopher Wingard</td>
+<td>Converted to NumPy docstring format; added documentation page</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="references">References</h2>
+<p>McLane Labs. <em>Imaging FlowCytobot User Manual</em>, Rev 20.E.05.</p>
+<p>OOI (2026). Data Product Specification: PLIMS, Version 0-06. Document Control Number 1341-00850. (Not publicly
+posted.)</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../opt_functions/" class="btn btn-neutral float-left" title="OPT Functions"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../prs_functions/" class="btn btn-neutral float-right" title="PRS Functions">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/oceanobservatories/ion-functions" class="fa fa-code-fork" style="color: #fcfcfc"> oceanobservatories/ion-functions</a>
+        </span>
+    
+    
+      <span><a href="../opt_functions/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../prs_functions/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../assets/mathjax.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
