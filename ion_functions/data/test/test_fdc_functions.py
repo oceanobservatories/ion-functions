@@ -57,7 +57,7 @@ class TestFdcFunctionsUnit(BaseUnitTestCase):
         npts = inputs.shape[0]
         self.time0 = 400000.0
         timestamps = self.time0 + np.arange(1.0, npts + 1) / self.daqrate  # 10 Hz data
-        timestamps.shape = (npts, 1)
+        timestamps = timestamps.reshape(npts, 1)
         # and latitudes
         lat = np.copy(timestamps)
         lat[:] = 38.5

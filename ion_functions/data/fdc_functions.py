@@ -826,11 +826,11 @@ def fdc_accelsclimode(bhi, ahi, sf, accm, euler):
     acc[2, :] = acc[2, :] - gravity
 
     # integrate accelerations to get velocities
-    uvwplat = integrate.cumtrapz(acc, axis=-1, initial=0.0) / sf
+    uvwplat = integrate.cumulative_trapezoid(acc, axis=-1, initial=0.0) / sf
     uvwplat = signal.filtfilt(bhi, ahi, uvwplat, axis=-1, padtype='odd', padlen=15)
 
     # integrate again to get displacements
-    xyzplat = integrate.cumtrapz(uvwplat, axis=-1, initial=0.0) / sf
+    xyzplat = integrate.cumulative_trapezoid(uvwplat, axis=-1, initial=0.0) / sf
     xyzplat = signal.filtfilt(bhi, ahi, xyzplat, axis=-1, padtype='odd', padlen=15)
 
     return acc, uvwplat, xyzplat
@@ -1003,11 +1003,11 @@ def fdc_anglesclimodeyaw(ahi, bhi, sf, accm, ratem, gyro, goodcompass):
 
     # integrate and filter angle rates, and add to slow angles
     for ii in range(n_iterations):
-        phi_int = integrate.cumtrapz(rates[0, :], axis=-1, initial=0.0) / sf
+        phi_int = integrate.cumulative_trapezoid(rates[0, :], axis=-1, initial=0.0) / sf
         phi = phi_slow + signal.filtfilt(bhi, ahi, phi_int, axis=-1, padtype='odd', padlen=15)
-        theta_int = integrate.cumtrapz(rates[1, :], axis=-1, initial=0.0) / sf
+        theta_int = integrate.cumulative_trapezoid(rates[1, :], axis=-1, initial=0.0) / sf
         theta = theta_slow + signal.filtfilt(bhi, ahi, theta_int, axis=-1, padtype='odd', padlen=15)
-        psi_int = integrate.cumtrapz(rates[2, :], axis=-1, initial=0.0) / sf
+        psi_int = integrate.cumulative_trapezoid(rates[2, :], axis=-1, initial=0.0) / sf
         # rad: note that psi_slow values are also a function of the goodcompass value
         if goodcompass:
             psi = psi_slow + signal.filtfilt(bhi2, ahi2, psi_int, axis=-1, padtype='odd', padlen=15)
