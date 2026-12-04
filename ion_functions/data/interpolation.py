@@ -84,7 +84,7 @@ def polyval_calibration(coefficients, x):
     coefficients = coefficients.view('float32').reshape(coefficients.shape + (-1,))
     for i in range(x.shape[0]):
         c_i = coefficients[i]
-        r = np.polyval(c_i, [x[i]])
+        r = np.polyval(c_i, x[i])
         retval[i] = r
     return retval
 

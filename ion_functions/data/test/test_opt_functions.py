@@ -7,15 +7,15 @@
 @brief Unit tests for opt_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
+
+from ion_functions.test.utils import as_scalar
 
 import numpy as np
 from ion_functions.data import opt_functions as optfunc
 
 
-@attr('UNIT', group='func')
-class TestOptFunctionsUnit(BaseUnitTestCase):
+class TestOptFunctionsUnit(TestCase):
 
     def test_opt_functions_OPTAA_sub_functions(self):
         """
@@ -98,10 +98,12 @@ class TestOptFunctionsUnit(BaseUnitTestCase):
         a_ts_s700 = np.zeros(6)
         for i in range(6):
             dgC[i] = optfunc.opt_internal_temp(traw[i])
-            c[i], dT[i] = optfunc.opt_pd_calc(ref[i], sig[i], c_off, dgC[i], tbins, tarr[i])
-            c_ts[i] = optfunc.opt_tempsal_corr('c', c[i], wlngth[i], Tcal, T[i], PS[i])
-            a[i], foo = optfunc.opt_pd_calc(ref[i], sig[i], a_off, dgC[i], tbins, tarr[i])
-            a_ts[i] = optfunc.opt_tempsal_corr('a', a[i], wlngth[i], Tcal, T[i], PS[i])
+            c_i, dT_i = optfunc.opt_pd_calc(ref[i], sig[i], c_off, dgC[i], tbins, tarr[i])
+            c[i], dT[i] = as_scalar(c_i), as_scalar(dT_i)
+            c_ts[i] = as_scalar(optfunc.opt_tempsal_corr('c', c[i], wlngth[i], Tcal, T[i], PS[i]))
+            a_i, _ = optfunc.opt_pd_calc(ref[i], sig[i], a_off, dgC[i], tbins, tarr[i])
+            a[i] = as_scalar(a_i)
+            a_ts[i] = as_scalar(optfunc.opt_tempsal_corr('a', a[i], wlngth[i], Tcal, T[i], PS[i]))
 
         # the scatter-correction-to-absorption check must be done outside the loop:
         #    for each iteration within the loop, abs and c for one wavelength are

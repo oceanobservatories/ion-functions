@@ -6,8 +6,7 @@
 @brief Unit tests for vel_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data.do2_functions import dosta_Topt_volt_to_degC
@@ -22,8 +21,7 @@ from ion_functions.data.do2_functions import do2_dofst_volt
 SYSTEM_FILLVALUE = -999999999
 
 
-@attr('UNIT', group='func')
-class TestDo2FunctionsUnit(BaseUnitTestCase):
+class TestDo2FunctionsUnit(TestCase):
 
     def test_dofst_frequency(self):
         """ DOFST frequency test
@@ -382,7 +380,7 @@ class TestDo2FunctionsUnit(BaseUnitTestCase):
             1.83468213e+01,   6.25456746e+00,   3.57150705e+00,
             1.64934214e+00,   2.87559085e-01])
 
-        np.testing.assert_array_almost_equal(do, do_expected, decimal=6)
+        np.testing.assert_allclose(do, do_expected, rtol=1e-6, atol=0)
 
     def test_o2_counts_to_uM(self):
         """

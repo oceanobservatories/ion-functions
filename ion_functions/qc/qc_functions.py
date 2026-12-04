@@ -719,12 +719,11 @@ def dataqc_gradienttest(dat, x, ddatdx, mindx, startdat, toldat, strict_validati
     dat = np.asanyarray(dat, dtype=float).flatten()
     x = np.asanyarray(x, dtype=float).flatten()
 
-    if np.isnan(mindx):
+    # empty or NaN means no minimum / no starting value
+    if np.size(mindx) == 0 or np.isnan(mindx):
         mindx = 0
-    mindx = mindx or 0
-    if np.isnan(startdat):
+    if np.size(startdat) == 0 or np.isnan(startdat):
         startdat = 0
-    startdat = startdat or 0
     
     # No strict validation here, they are scalards and they must be validated
     # before going into the C-layer
@@ -828,33 +827,33 @@ def dataqc_solarelevation(lon, lat, dt):
 
     # compute Julian ephemeris date in days (Day 1 is 1 Jan 4713 B.C. which
     # equals -4712 Jan 1)
-    jed = (367.0 * yy - np.fix(7.0*(yy+np.fix((mn+9)/12.0))/4.0)
-           + np.fix(275.0*mn/9.0) + dd + 1721013 + utime / 24.0)
+    jed = (367.0 * yy - np.trunc(7.0*(yy+np.trunc((mn+9)/12.0))/4.0)
+           + np.trunc(275.0*mn/9.0) + dd + 1721013 + utime / 24.0)
 
     # compute interval in Julian centuries since 1900
     jc_int = (jed - 2415020.0) / 36525.0
 
     # compute mean anomaly of the sun
     ma_sun = 358.475833 + 35999.049750 * jc_int - 0.000150 * jc_int**2
-    ma_sun = (ma_sun - np.fix(ma_sun/360.0) * 360.0) * deg2rad
+    ma_sun = (ma_sun - np.trunc(ma_sun/360.0) * 360.0) * deg2rad
 
     # compute mean longitude of sun
     ml_sun = 279.696678 + 36000.768920 * jc_int + 0.000303 * jc_int**2
-    ml_sun = (ml_sun - np.fix(ml_sun/360.0) * 360.0) * deg2rad
+    ml_sun = (ml_sun - np.trunc(ml_sun/360.0) * 360.0) * deg2rad
 
     # compute mean anomaly of Jupiter
     ma_jup = 225.444651 + 2880.0 * jc_int + 154.906654 * jc_int
-    ma_jup = (ma_jup - np.fix(ma_jup/360.0) * 360.0) * deg2rad
+    ma_jup = (ma_jup - np.trunc(ma_jup/360.0) * 360.0) * deg2rad
 
     # compute longitude of the ascending node of the moon's orbit
     an_moon = (259.183275 - 1800 * jc_int - 134.142008 * jc_int
                + 0.002078 * jc_int**2)
-    an_moon = (an_moon - np.fix(an_moon/360.0) * 360.0 + 360.0) * deg2rad
+    an_moon = (an_moon - np.trunc(an_moon/360.0) * 360.0 + 360.0) * deg2rad
 
     # compute mean anomaly of Venus
     ma_ven = (212.603219 + 58320 * jc_int + 197.803875 * jc_int
               + 0.001286 * jc_int**2)
-    ma_ven = (ma_ven - np.fix(ma_ven/360.0) * 360.0) * deg2rad
+    ma_ven = (ma_ven - np.trunc(ma_ven/360.0) * 360.0) * deg2rad
 
     # compute sun theta
     theta = (0.397930 * np.sin(ml_sun) + 0.009999 * np.sin(ma_sun-ml_sun)
@@ -876,7 +875,7 @@ def dataqc_solarelevation(lon, lat, dt):
 
     # compute equation of time (in seconds of time)
     l = 276.697 + 0.98564734 * (jed-2415020.0)
-    l = (l - 360.0 * np.fix(l/360.0)) * deg2rad
+    l = (l - 360.0 * np.trunc(l/360.0)) * deg2rad
     eqt = (-97.8 * np.sin(l) - 431.3 * np.cos(l) + 596.6 * np.sin(2*l)
            - 1.9 * np.cos(2*l) + 4.0 * np.sin(3*l) + 19.3 * np.cos(3*l)
            - 12.7 * np.sin(4*l))

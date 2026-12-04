@@ -7,15 +7,11 @@ Direct Covariance High Power) instrument family.
 """
 
 import numpy as np
-import scipy as sp
 from scipy import integrate
 from scipy import interpolate
 from scipy import signal
 
-from ion_functions import deprecated
 
-
-@deprecated
 def fdc_tmpatur(timestamp, sonicT):
     """
     OOI single-product wrapper for TMPATUR_L1, sonic temperature [degC].
@@ -70,7 +66,6 @@ def fdc_tmpatur(timestamp, sonicT):
     return Ts
 
 
-@deprecated
 def fdc_windtur_north(timestamp, sonicU, sonicV, sonicW, heading,
                       rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -137,7 +132,6 @@ def fdc_windtur_north(timestamp, sonicU, sonicV, sonicW, heading,
     return wind_north
 
 
-@deprecated
 def fdc_windtur_up(timestamp, sonicU, sonicV, sonicW, heading,
                    rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -204,7 +198,6 @@ def fdc_windtur_up(timestamp, sonicU, sonicV, sonicW, heading,
     return wind_up
 
 
-@deprecated
 def fdc_windtur_west(timestamp, sonicU, sonicV, sonicW, heading,
                      rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -271,7 +264,6 @@ def fdc_windtur_west(timestamp, sonicU, sonicV, sonicW, heading,
     return wind_west
 
 
-@deprecated
 def fdc_fluxhot(timestamp, sonicU, sonicV, sonicW, sonicT, heading,
                 rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -335,7 +327,6 @@ def fdc_fluxhot(timestamp, sonicU, sonicV, sonicW, sonicT, heading,
     return fluxhot
 
 
-@deprecated
 def fdc_fluxmom_alongwind(timestamp, sonicU, sonicV, sonicW, heading,
                           rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -398,7 +389,6 @@ def fdc_fluxmom_alongwind(timestamp, sonicU, sonicV, sonicW, heading,
     return fluxmom_along
 
 
-@deprecated
 def fdc_fluxmom_crosswind(timestamp, sonicU, sonicV, sonicW, heading,
                           rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -461,7 +451,6 @@ def fdc_fluxmom_crosswind(timestamp, sonicU, sonicV, sonicW, heading,
     return fluxmom_cross
 
 
-@deprecated
 def fdc_time_L1(timestamp):
     """
     Computes TIME_L1-AUX, the timestamps associated with the L1 wind
@@ -509,7 +498,6 @@ def fdc_time_L1(timestamp):
     return time_L1
 
 
-@deprecated
 def fdc_time_L2(timestamp):
     """
     Computes TIME_L2-AUX, the timestamps associated with the L2 flux
@@ -559,7 +547,6 @@ def fdc_time_L2(timestamp):
     return time_L2
 
 
-@deprecated
 def fdc_flux_and_wind(timestamp, sonicU, sonicV, sonicW, sonicT, heading,
                       rateX, rateY, rateZ, accX, accY, accZ, lat):
     """
@@ -839,11 +826,11 @@ def fdc_accelsclimode(bhi, ahi, sf, accm, euler):
     acc[2, :] = acc[2, :] - gravity
 
     # integrate accelerations to get velocities
-    uvwplat = integrate.cumtrapz(acc, axis=-1, initial=0.0) / sf
+    uvwplat = integrate.cumulative_trapezoid(acc, axis=-1, initial=0.0) / sf
     uvwplat = signal.filtfilt(bhi, ahi, uvwplat, axis=-1, padtype='odd', padlen=15)
 
     # integrate again to get displacements
-    xyzplat = integrate.cumtrapz(uvwplat, axis=-1, initial=0.0) / sf
+    xyzplat = integrate.cumulative_trapezoid(uvwplat, axis=-1, initial=0.0) / sf
     xyzplat = signal.filtfilt(bhi, ahi, xyzplat, axis=-1, padtype='odd', padlen=15)
 
     return acc, uvwplat, xyzplat
@@ -1016,11 +1003,11 @@ def fdc_anglesclimodeyaw(ahi, bhi, sf, accm, ratem, gyro, goodcompass):
 
     # integrate and filter angle rates, and add to slow angles
     for ii in range(n_iterations):
-        phi_int = integrate.cumtrapz(rates[0, :], axis=-1, initial=0.0) / sf
+        phi_int = integrate.cumulative_trapezoid(rates[0, :], axis=-1, initial=0.0) / sf
         phi = phi_slow + signal.filtfilt(bhi, ahi, phi_int, axis=-1, padtype='odd', padlen=15)
-        theta_int = integrate.cumtrapz(rates[1, :], axis=-1, initial=0.0) / sf
+        theta_int = integrate.cumulative_trapezoid(rates[1, :], axis=-1, initial=0.0) / sf
         theta = theta_slow + signal.filtfilt(bhi, ahi, theta_int, axis=-1, padtype='odd', padlen=15)
-        psi_int = integrate.cumtrapz(rates[2, :], axis=-1, initial=0.0) / sf
+        psi_int = integrate.cumulative_trapezoid(rates[2, :], axis=-1, initial=0.0) / sf
         # rad: note that psi_slow values are also a function of the goodcompass value
         if goodcompass:
             psi = psi_slow + signal.filtfilt(bhi2, ahi2, psi_int, axis=-1, padtype='odd', padlen=15)
@@ -1244,7 +1231,7 @@ def fdc_grv(lat):
     c3 = 0.0000001262
     c4 = 0.0000000007
 
-    x = sp.sin(np.radians(lat))
+    x = np.sin(np.radians(lat))
     xsq = x * x
 
     # Horner's method for calculating polynomials
@@ -1504,14 +1491,14 @@ def fdc_trans(ang_rates, angles):
     vp = ang_rates[1, :]
     wp = ang_rates[2, :]
 
-    u = (up * sp.cos(t) * sp.cos(ps) + vp * (sp.sin(p) * sp.sin(t) *
-         sp.cos(ps) - sp.cos(p) * sp.sin(ps)) + wp * (sp.cos(p) *
-         sp.sin(t) * sp.cos(ps) + sp.sin(p) * sp.sin(ps)))
-    v = (up * sp.cos(t) * sp.sin(ps) + vp * (sp.sin(p) * sp.sin(t) *
-         sp.sin(ps) + sp.cos(p) * sp.cos(ps)) + wp * (sp.cos(p) *
-         sp.sin(t) * sp.sin(ps) - sp.sin(p) * sp.cos(ps)))
-    w = (up * (-sp.sin(t)) + vp * (sp.cos(t) * sp.sin(p)) + wp *
-         (sp.cos(t) * sp.cos(p)))
+    u = (up * np.cos(t) * np.cos(ps) + vp * (np.sin(p) * np.sin(t) *
+         np.cos(ps) - np.cos(p) * np.sin(ps)) + wp * (np.cos(p) *
+         np.sin(t) * np.cos(ps) + np.sin(p) * np.sin(ps)))
+    v = (up * np.cos(t) * np.sin(ps) + vp * (np.sin(p) * np.sin(t) *
+         np.sin(ps) + np.cos(p) * np.cos(ps)) + wp * (np.cos(p) *
+         np.sin(t) * np.sin(ps) - np.sin(p) * np.cos(ps)))
+    w = (up * (-np.sin(t)) + vp * (np.cos(t) * np.sin(p)) + wp *
+         (np.cos(t) * np.cos(p)))
 
     values = np.vstack((u, v, w))
 
@@ -1553,9 +1540,9 @@ def fdc_update(ang_rates, angles):
     vp = ang_rates[1, :]
     wp = ang_rates[2, :]
 
-    u = up + vp * sp.sin(p) * np.tan(t) + wp * sp.cos(p) * np.tan(t)
-    v = 0 + vp * sp.cos(p) - wp * sp.sin(p)
-    w = 0 + vp * sp.sin(p) / sp.cos(t) + wp * sp.cos(p) / sp.cos(t)
+    u = up + vp * np.sin(p) * np.tan(t) + wp * np.cos(p) * np.tan(t)
+    v = 0 + vp * np.cos(p) - wp * np.sin(p)
+    w = 0 + vp * np.sin(p) / np.cos(t) + wp * np.cos(p) / np.cos(t)
 
     values = np.vstack((u, v, w))
     return values

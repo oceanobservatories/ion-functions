@@ -7,14 +7,12 @@
 
 import numpy as np
 
-from ion_functions.test.base_test import BaseUnitTestCase
-from nose.plugins.attrib import attr
+from unittest import TestCase
 from ion_functions.data import wav_functions as wv
 from ion_functions.utils import fill_value as vfill
 
 
-@attr('UNIT', group='func')
-class TestWAVFunctionsUnit(BaseUnitTestCase):
+class TestWAVFunctionsUnit(TestCase):
 
     def setUp(self):
         # repeat count for testing multiple record cases

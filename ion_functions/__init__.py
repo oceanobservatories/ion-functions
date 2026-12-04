@@ -9,17 +9,43 @@ except PackageNotFoundError:  # running from a source tree that was never instal
     __version__ = "unknown"
 
 
-def deprecated(func):
-    """This is a decorator which can be used to mark functions
-    as deprecated. It will result in a warning being emmitted
-    when the function is used."""
+def deprecated(reason=None):
+    """
+    Mark a function as deprecated.
 
-    @functools.wraps(func)
-    def new_func(*args, **kwargs):
-        warnings.simplefilter('always', DeprecationWarning)  # turn off filter
-        warnings.warn("Call to deprecated function {}.".format(func.__name__),
-                      category=DeprecationWarning, stacklevel=2)
-        warnings.simplefilter('default', DeprecationWarning)  # reset filter
-        return func(*args, **kwargs)
+    Use as a bare decorator (``@deprecated``) or with a reason
+    (``@deprecated("reason")``). Each call to the decorated function
+    emits a DeprecationWarning; the reason, if given, is appended to the
+    warning message. The warning is always shown, but the change to the
+    warnings filter is confined to the warning itself and does not alter
+    the caller's filter settings.
 
-    return new_func
+    Parameters
+    ----------
+    reason : str or callable, optional
+        Explanation appended to the warning message. When the decorator
+        is used without arguments, this is the decorated function.
+
+    Returns
+    -------
+    callable
+        The decorated function, or a decorator when a reason is given.
+    """
+    def decorate(func):
+        message = f"Call to deprecated function {func.__name__}."
+        if reason:
+            message += f" {reason}"
+
+        @functools.wraps(func)
+        def new_func(*args, **kwargs):
+            with warnings.catch_warnings():
+                warnings.simplefilter('always', DeprecationWarning)
+                warnings.warn(message, category=DeprecationWarning, stacklevel=2)
+            return func(*args, **kwargs)
+
+        return new_func
+
+    if callable(reason):  # used as a bare @deprecated
+        func, reason = reason, None
+        return decorate(func)
+    return decorate

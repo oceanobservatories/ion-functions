@@ -7,15 +7,15 @@
 @brief Unit tests for pH_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
+
+from ion_functions.test.utils import as_scalar
 
 import numpy as np
 from ion_functions.data import ph_functions as ph
 
 
-@attr('UNIT', group='func')
-class TestpHFunctionsUnit(BaseUnitTestCase):
+class TestpHFunctionsUnit(TestCase):
     def setUp(self):
         """
         Test values for the PHWATER unit tests, based on test strings in the
@@ -233,14 +233,14 @@ class TestpHFunctionsUnit(BaseUnitTestCase):
         for iRec in range(nRec):
             # compute the battery voltage, final temperature in deg_C and pH,
             # record by record.
-            bout[iRec] = ph.ph_battery(self.braw[iRec], [15])
+            bout[iRec] = as_scalar(ph.ph_battery(self.braw[iRec], [15]))
             a434[iRec, :] = ph.ph_434_intensity(self.light[iRec, :])
             a578[iRec, :] = ph.ph_578_intensity(self.light[iRec, :])
-            tout[iRec] = ph.ph_thermistor(self.traw[iRec], self.sami_bits)
-            pout[iRec] = ph.ph_calc_phwater(self.ref[iRec, :], self.light[iRec, :],
-                                            tout[iRec], self.ea434, self.eb434,
-                                            self.ea578, self.eb578, self.ind_slp,
-                                            self.ind_off, self.salinity[iRec])
+            tout[iRec] = as_scalar(ph.ph_thermistor(self.traw[iRec], self.sami_bits))
+            pout[iRec] = as_scalar(ph.ph_calc_phwater(self.ref[iRec, :], self.light[iRec, :],
+                                                      tout[iRec], self.ea434, self.eb434,
+                                                      self.ea578, self.eb578, self.ind_slp,
+                                                      self.ind_off, self.salinity[iRec]))
 
         # test above output where records were processed one at a time
         np.testing.assert_array_almost_equal(bout, self.vbatt, 4)

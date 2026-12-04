@@ -6,8 +6,7 @@
 @brief Unit tests for fdc_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data import fdc_functions as fd
@@ -15,8 +14,7 @@ import os
 #from ion_functions.utils import fill_value
 
 
-@attr('UNIT', group='func')
-class TestFdcFunctionsUnit(BaseUnitTestCase):
+class TestFdcFunctionsUnit(TestCase):
 
     def setUp(self):
         # fdchp operates on datasets of 12000 records; some of the datasets may have
@@ -57,7 +55,7 @@ class TestFdcFunctionsUnit(BaseUnitTestCase):
         npts = inputs.shape[0]
         self.time0 = 400000.0
         timestamps = self.time0 + np.arange(1.0, npts + 1) / self.daqrate  # 10 Hz data
-        timestamps.shape = (npts, 1)
+        timestamps = timestamps.reshape(npts, 1)
         # and latitudes
         lat = np.copy(timestamps)
         lat[:] = 38.5

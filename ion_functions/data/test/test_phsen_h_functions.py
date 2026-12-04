@@ -6,14 +6,25 @@
 @author Samuel Dahlberg
 @brief Unit tests for phsen_h_functions module
 """
+import gsw
 import numpy as np
-from nose.plugins.attrib import attr
 from ion_functions.data import phsen_h_functions
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 
-@attr('UNIT', group='func')
-class TestPhsenHFunctions(BaseUnitTestCase):
+def umolkg_to_mll(oxygen_umolkg, temperature, pressure, salinity, lat, lon):
+    """
+    Convert dissolved oxygen from umol/kg back to mL/L so the output of
+    dissolved_oxygen can be compared to the Sea-Bird SBE 63 reference
+    values, which are given in mL/L.
+    """
+    absolute_salinity = gsw.SA_from_SP(salinity, pressure, lon, lat)
+    conservative_temp = gsw.CT_from_t(absolute_salinity, temperature, pressure)
+    potential_density = gsw.rho(absolute_salinity, conservative_temp, 0)
+    return oxygen_umolkg * potential_density / phsen_h_functions.OXYGEN_MLPERL_TO_UMOLPERKG
+
+
+class TestPhsenHFunctions(TestCase):
 
     def test_temperature_raw_conversion(self):
         """
@@ -77,14 +88,16 @@ class TestPhsenHFunctions(BaseUnitTestCase):
         ctcor = 3.250000e-006
         cpcor = -9.570000e-008
 
-        # Not the correct expected ouput, seabird did not provide proper test units for this code.
-        expected = [3.84275, 2.715786, 2.715857, 2.715846]
+        # Sea-Bird supplied one reference value (3.84275 S/m, reported to 1e-5) for these counts. The four
+        # records share the same counts; their temperature and pressure differences change the result by
+        # less than 1e-7. Allow one unit in the last reported digit.
+        expected = [3.84275, 3.84275, 3.84275, 3.84275]
 
         result = phsen_h_functions.conductivity_raw_conversion(cond_counts, temperature, pressure, wbotc, g, h, i, j,
                                                                ctcor, cpcor)
         print(result)
         for x, y in zip(result, expected):
-            self.assertAlmostEqual(x, y, places=3)
+            self.assertAlmostEqual(x, y, delta=1e-5)
 
     def test_internal_temperature(self):
         """
@@ -140,16 +153,17 @@ class TestPhsenHFunctions(BaseUnitTestCase):
         lat = 44.65685
         lon = -124.09663
 
-        # The expected outut is without the conversion to umol/kg. Test currently outputs false, and you have to
-        # check the expected numbers with the calculations before umol/kg conversion.
+        # Sea-Bird SBE 63 reference values are in mL/L, reported to 3 or 4 decimal places; the function returns
+        # umol/kg, so the result is converted back to mL/L for the comparison.
         expected = np.array([0.706, 0.74, 0.799, 0.892, 1.005, 1.095, 1.1398, 0.8647])
 
         result = phsen_h_functions.dissolved_oxygen(raw_oxygen_phase, thermistor, pressure, salinity, c0, c1, c2,
                                                     coeff_e, a0, a1, a2, b0, b1, therm_ta0, therm_ta1, therm_ta2,
                                                     therm_ta3, lat, lon, thermistor_units="C")
+        result = umolkg_to_mll(result, thermistor, pressure, salinity, lat, lon)
         print(result)
         for x, y in zip(result, expected):
-            self.assertAlmostEqual(x, y, places=4)
+            self.assertAlmostEqual(x, y, delta=1e-3)
 
     def test_dissolved_oxygen_raw(self):
         """
@@ -177,16 +191,20 @@ class TestPhsenHFunctions(BaseUnitTestCase):
         lat = 44.65685
         lon = -124.09663
 
-        # The expected outut is without the conversion to umol/kg. Test currently outputs false, and you have to
-        # check the expected numbers with the calculations before umol/kg conversion.
-        expected = np.array([0.93, 0.688, 0.459, 0.304, 0.206, 0.137, 0.00])
+        # Sea-Bird SBE 63 reference values (mL/L) exist for the first six records only; records 7 and 8 have no
+        # reference value and are not compared. The function returns umol/kg, so the result is converted back
+        # to mL/L for the comparison.
+        expected = np.array([0.93, 0.688, 0.459, 0.304, 0.206, 0.137])
 
         result = phsen_h_functions.dissolved_oxygen(raw_oxygen_phase, thermistor, pressure, salinity, c0, c1, c2,
                                                     coeff_e, a0, a1, a2, b0, b1, therm_ta0, therm_ta1, therm_ta2,
                                                     therm_ta3, lat, lon)
+        temperature = phsen_h_functions.convert_sbe63_thermistor(thermistor, therm_ta0, therm_ta1, therm_ta2,
+                                                                 therm_ta3)
+        result = umolkg_to_mll(result, temperature, pressure, salinity, lat, lon)
         print(result)
         for x, y in zip(result, expected):
-            self.assertAlmostEqual(x, y, places=2)
+            self.assertAlmostEqual(x, y, delta=1e-3)
 
     def test_convert_sbe63_thermistor(self):
         """
@@ -204,8 +222,9 @@ class TestPhsenHFunctions(BaseUnitTestCase):
         result = phsen_h_functions.convert_sbe63_thermistor(raw_temperature, therm_ta0, therm_ta1, therm_ta2,
                                                             therm_ta3)
         print(result)
+        # Sea-Bird reports the expected values to 1e-4; allow one unit in that digit
         for x, y in zip(result, expected):
-            self.assertAlmostEqual(x, y, places=4)
+            self.assertAlmostEqual(x, y, delta=1e-4)
 
     def test_convert_ph_voltage_counts(self):
         """

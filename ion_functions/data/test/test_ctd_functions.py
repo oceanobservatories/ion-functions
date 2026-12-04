@@ -7,8 +7,7 @@
 @brief Unit tests for ctd_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 from ion_functions.data import ctd_functions as ctdfunc
 import numpy as np
 import inspect
@@ -16,8 +15,7 @@ import inspect
 #import sys
 
 
-@attr('UNIT', group='func')
-class TestCTDFunctionsUnit(BaseUnitTestCase):
+class TestCTDFunctionsUnit(TestCase):
 
     #def test_ctdfunc_isnan(self):
     #    """

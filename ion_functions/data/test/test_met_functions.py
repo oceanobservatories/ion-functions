@@ -6,8 +6,9 @@
 @brief Unit tests for met_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
+
+from ion_functions.test.utils import as_scalar
 
 import numpy as np
 import datetime as dt
@@ -68,8 +69,7 @@ import ion_functions.data.met_functions as mb
 """
 
 
-@attr('UNIT', group='func')
-class TestMetFunctionsUnit(BaseUnitTestCase):
+class TestMetFunctionsUnit(TestCase):
 
     def setUp(self):
         """
@@ -415,7 +415,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_buoyfls(*args_scalar)
+            calc[icool] = as_scalar(mb.met_buoyfls(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -451,7 +451,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_buoyflx(*args_scalar)
+            calc[icool] = as_scalar(mb.met_buoyflx(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -487,7 +487,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_frshflx(*args_scalar)
+            calc[icool] = as_scalar(mb.met_frshflx(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -544,7 +544,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_heatflx(*args_scalar)
+            calc[icool] = as_scalar(mb.met_heatflx(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -580,7 +580,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_latnflx(*args_scalar)
+            calc[icool] = as_scalar(mb.met_latnflx(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -616,7 +616,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_mommflx(*args_scalar)
+            calc[icool] = as_scalar(mb.met_mommflx(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -652,7 +652,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_netlirr(*args_scalar)
+            calc[icool] = as_scalar(mb.met_netlirr(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -688,7 +688,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_rainflx(*args_scalar)
+            calc[icool] = as_scalar(mb.met_rainflx(*args_scalar))
         # for scalar inputs, rain_rate is by definition 0. set xpctd to 0.
         np.testing.assert_allclose(calc, xpctd[0:2, 0], rtol=1.e-8, atol=0.0)
 
@@ -725,7 +725,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_sensflx(*args_scalar)
+            calc[icool] = as_scalar(mb.met_sensflx(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -761,7 +761,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_sphum2m(*args_scalar)
+            calc[icool] = as_scalar(mb.met_sphum2m(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -797,7 +797,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_stablty(*args_scalar)
+            calc[icool] = as_scalar(mb.met_stablty(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -833,7 +833,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_tempa2m(*args_scalar)
+            calc[icool] = as_scalar(mb.met_tempa2m(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -869,7 +869,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_tempskn(*args_scalar)
+            calc[icool] = as_scalar(mb.met_tempskn(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -905,7 +905,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_wind10m(*args_scalar)
+            calc[icool] = as_scalar(mb.met_wind10m(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -971,7 +971,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_heatflx_minute(*args_scalar)
+            calc[icool] = as_scalar(mb.met_heatflx_minute(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -995,7 +995,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_latnflx_minute(*args_scalar)
+            calc[icool] = as_scalar(mb.met_latnflx_minute(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -1019,7 +1019,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_netlirr_minute(*args_scalar)
+            calc[icool] = as_scalar(mb.met_netlirr_minute(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -1043,7 +1043,7 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         iwarm = 0
         for icool in range(2):
             args_scalar = self.args_scalar_inputs + (iwarm, icool)
-            calc[icool] = mb.met_sensflx_minute(*args_scalar)
+            calc[icool] = as_scalar(mb.met_sensflx_minute(*args_scalar))
         np.testing.assert_allclose(calc, xpctd[0:2, self.kk], rtol=1.e-8, atol=0.0)
 
         # VECTOR CASES
@@ -1599,11 +1599,16 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         #     convert them to posix (unix) time by subtracting the difference in
         #     epochs, then use a function from the datetime module.
         epoch_offset = 2208988800  # number of seconds between 1900 and 1970 epochs
-        utc_rawdata_first = dt.datetime.utcfromtimestamp(timstmp[0] - epoch_offset)
+
+        def ntp_to_utc(ntp_seconds):
+            # naive UTC datetime, so isoformat() carries no '+00:00' suffix
+            return dt.datetime.fromtimestamp(ntp_seconds - epoch_offset, dt.timezone.utc).replace(tzinfo=None)
+
+        utc_rawdata_first = ntp_to_utc(timstmp[0])
         xpctd_first = '2014-09-11 00:00:59.096000'
         np.testing.assert_equal(utc_rawdata_first.isoformat(' '), xpctd_first)
 
-        utc_rawdata_last = dt.datetime.utcfromtimestamp(timstmp[-1] - epoch_offset)
+        utc_rawdata_last = ntp_to_utc(timstmp[-1])
         xpctd_last = '2014-09-17 23:59:38.992000'
         np.testing.assert_equal(utc_rawdata_last.isoformat(' '), xpctd_last)
 
@@ -1611,12 +1616,12 @@ class TestMetFunctionsUnit(BaseUnitTestCase):
         np.testing.assert_equal(hourly_time_base.shape[0], 168)
 
         # (3a) the 1st hourly timestamp will be 30 minutes later than the first rawstamp.
-        utc_hourly_first = dt.datetime.utcfromtimestamp(hourly_time_base[0] - epoch_offset)
+        utc_hourly_first = ntp_to_utc(hourly_time_base[0])
         xpctd_first = '2014-09-11 00:30:59.096000'
         np.testing.assert_equal(utc_hourly_first.isoformat(' '), xpctd_first)
 
         # (3b) the last hourly timestamp will be (168-1) hours later than the first hourly stamp.
-        utc_hourly_last = dt.datetime.utcfromtimestamp(hourly_time_base[-1] - epoch_offset)
+        utc_hourly_last = ntp_to_utc(hourly_time_base[-1])
         xpctd_last = '2014-09-17 23:30:59.096000'
         np.testing.assert_equal(utc_hourly_last.isoformat(' '), xpctd_last)
 

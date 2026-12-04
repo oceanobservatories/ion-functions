@@ -383,7 +383,7 @@ def dissolved_oxygen(raw_oxygen_phase, thermistor, pressure, salinity,
 
     # Unit calculations to convert from ml/l to umol/kg
     absolute_salinity = gsw.SA_from_SP(salinity, pressure, lon, lat)
-    conservative_temp = gsw.CT_from_t(salinity, temperature, pressure)
+    conservative_temp = gsw.CT_from_t(absolute_salinity, temperature, pressure)
     pref = 0
     potential_density = gsw.rho(absolute_salinity, conservative_temp, pref)
 
@@ -532,14 +532,14 @@ def ph_total(vrs_ext, degc, psu, dbar, k0, k2, f):
     # total chloride in seawater (Dickson et al. 2007)
     cl_total = (0.99889 / 35.453) * (psu / 1.80655) * (1000 / (1000 - 1.005 * psu))
 
-    # partial Molal volume of HCl (Millero 1983)
-    vhcl = 17.85 + 0.1044 * degc - 0.0001316 * degc ** 2
+    # partial Molal volume of HCl (calculated as Millero 1983)
+    vhcl = 17.85 + 0.1044 * degc - 0.001316 * degc ** 2
 
     # Sample ionic strength (Dickson et al. 2007)
     i = (19.924 * psu) / (1000 - 1.005 * psu)
 
-    # Debye-Huckel constant for activity of HCl (Khoo et al. 1977)
-    adh = 0.0000034286 * degc ** 2 + 0.00067503 * degc + 0.49172143
+    # Debye-Huckel constant for activity of HCl (calculated as Khoo et al. 1977)
+    adh = 0.0000034286 * degc ** 2 + 0.00067524 * degc + 0.49172143
 
     # log of HCl activity coefficient as a function of temperature
     # (Khoo et al. 1977)

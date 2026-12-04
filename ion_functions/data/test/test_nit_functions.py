@@ -7,15 +7,13 @@
 @brief Unit tests for nit_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data.nit_functions import ts_corrected_nitrate
 
 
-@attr('UNIT', group='func')
-class TestNitFunctionsUnit(BaseUnitTestCase):
+class TestNitFunctionsUnit(TestCase):
 
     def test_ts_corrected_nitrate(self):
         """
