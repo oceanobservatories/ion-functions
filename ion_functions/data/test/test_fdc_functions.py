@@ -6,8 +6,7 @@
 @brief Unit tests for fdc_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data import fdc_functions as fd
@@ -15,8 +14,7 @@ import os
 #from ion_functions.utils import fill_value
 
 
-@attr('UNIT', group='func')
-class TestFdcFunctionsUnit(BaseUnitTestCase):
+class TestFdcFunctionsUnit(TestCase):
 
     def setUp(self):
         # fdchp operates on datasets of 12000 records; some of the datasets may have

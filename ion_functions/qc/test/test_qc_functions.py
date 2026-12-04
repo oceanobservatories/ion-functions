@@ -7,8 +7,7 @@
 @brief Unit tests for qc_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.qc import qc_functions as qcfunc
@@ -17,8 +16,7 @@ import unittest
 import os
 
 
-@attr('UNIT', group='func')
-class TestQCFunctionsUnit(BaseUnitTestCase):
+class TestQCFunctionsUnit(TestCase):
 
     def test_dataqc_modulustest(self):
         """
@@ -251,7 +249,6 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
         np.testing.assert_array_equal(qc_out, [1 ,1 ,1 ,1 ,1 ,0 ,0 ,0 ,0 ,0])
 
 
-
     def test_dataqc_spiketest(self):
         """
         Test of the Spike Test function.
@@ -425,7 +422,6 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
 
         # Delete the indices and make sure everything that's left is 1
         self.assertTrue((np.delete(out, sl) == 1).all())
-
 
 
     def test_dataqc_gradienttest(self):

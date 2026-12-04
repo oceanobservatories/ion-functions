@@ -5,8 +5,7 @@
 @brief Unit tests for adcp_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 
@@ -15,8 +14,7 @@ from ion_functions.data.adcp_functions import ADCP_FILLVALUE
 from ion_functions.data.generic_functions import SYSTEM_FILLVALUE
 
 
-@attr('UNIT', group='func')
-class TestADCPFunctionsUnit(BaseUnitTestCase):
+class TestADCPFunctionsUnit(TestCase):
 
     def setUp(self):
         """

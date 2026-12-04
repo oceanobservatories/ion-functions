@@ -7,15 +7,13 @@
 @brief Unit tests for hyd_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data import hyd_functions as hydfunc
 
 
-@attr('UNIT', group='func')
-class TestHYDFunctionsUnit(BaseUnitTestCase):
+class TestHYDFunctionsUnit(TestCase):
 
     def setUp(self):
         # setup the test values for HYDAPBB

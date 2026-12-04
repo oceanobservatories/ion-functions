@@ -7,15 +7,15 @@
 @brief Unit tests for pH_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase, as_scalar
+from unittest import TestCase
+
+from ion_functions.test.utils import as_scalar
 
 import numpy as np
 from ion_functions.data import ph_functions as ph
 
 
-@attr('UNIT', group='func')
-class TestpHFunctionsUnit(BaseUnitTestCase):
+class TestpHFunctionsUnit(TestCase):
     def setUp(self):
         """
         Test values for the PHWATER unit tests, based on test strings in the

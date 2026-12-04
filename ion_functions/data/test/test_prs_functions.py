@@ -7,8 +7,7 @@
 @brief Unit tests for prs_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import os
 import numpy as np
@@ -19,8 +18,7 @@ from ion_functions.data import prs_functions as prsfunc
 from ion_functions.utils import fill_value
 
 
-@attr('UNIT', group='func')
-class TestPRSFunctionsUnit(BaseUnitTestCase):
+class TestPRSFunctionsUnit(TestCase):
 
     # BOTTILT TEST DATA
     # setup up a list with the bottilt test data used by the three test functions

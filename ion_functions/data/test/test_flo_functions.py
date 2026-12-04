@@ -6,15 +6,13 @@
 @brief Unit tests for flo_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data import flo_functions as flofunc
 
 
-@attr('UNIT', group='func')
-class TestSFLFunctionsUnit(BaseUnitTestCase):
+class TestSFLFunctionsUnit(TestCase):
 
     def test_flo_bback_total(self):
         """

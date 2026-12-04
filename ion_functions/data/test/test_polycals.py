@@ -1,14 +1,12 @@
 #!/usr/bin/env python
 __author__ = 'Luke'
 
-from ion_functions.test.base_test import BaseUnitTestCase
-from nose.plugins.attrib import attr
+from unittest import TestCase
 from ion_functions.data.polycals import polycal
 import numpy as np
 
 
-@attr("UNIT", group='func')
-class TestPolycals(BaseUnitTestCase):
+class TestPolycals(TestCase):
     def test_type_validations(self):
         # Each of these types of representing a ragged array of coefficients needs to work
 

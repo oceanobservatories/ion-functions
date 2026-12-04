@@ -7,16 +7,14 @@
 @brief Unit tests for co2_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data import co2_functions as co2func
 from ion_functions.utils import fill_value
 
 
-@attr('UNIT', group='func')
-class Testpco2FunctionsUnit(BaseUnitTestCase):
+class Testpco2FunctionsUnit(TestCase):
 
     def setUp(self):
         ###### Test data for PCO2W ######

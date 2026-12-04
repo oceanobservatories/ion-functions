@@ -7,15 +7,15 @@
 @brief Unit tests for opt_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase, as_scalar
+from unittest import TestCase
+
+from ion_functions.test.utils import as_scalar
 
 import numpy as np
 from ion_functions.data import opt_functions as optfunc
 
 
-@attr('UNIT', group='func')
-class TestOptFunctionsUnit(BaseUnitTestCase):
+class TestOptFunctionsUnit(TestCase):
 
     def test_opt_functions_OPTAA_sub_functions(self):
         """

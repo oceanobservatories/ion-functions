@@ -6,8 +6,7 @@
 @brief Unit tests for vel_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data.vel_functions import nobska_mag_corr_east, nobska_mag_corr_north, nobska_scale_up_vel
@@ -84,8 +83,7 @@ VSCALE = np.array([-4])
 FILL = -999999999
 
 
-@attr('UNIT', group='func')
-class TestVelFunctionsUnit(BaseUnitTestCase):
+class TestVelFunctionsUnit(TestCase):
 
     # Nobska instrument unit test
     def test_vel3d_nobska(self):

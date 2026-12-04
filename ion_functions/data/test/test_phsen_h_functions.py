@@ -8,9 +8,8 @@
 """
 import gsw
 import numpy as np
-from nose.plugins.attrib import attr
 from ion_functions.data import phsen_h_functions
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 
 def umolkg_to_mll(oxygen_umolkg, temperature, pressure, salinity, lat, lon):
@@ -25,8 +24,7 @@ def umolkg_to_mll(oxygen_umolkg, temperature, pressure, salinity, lat, lon):
     return oxygen_umolkg * potential_density / phsen_h_functions.OXYGEN_MLPERL_TO_UMOLPERKG
 
 
-@attr('UNIT', group='func')
-class TestPhsenHFunctions(BaseUnitTestCase):
+class TestPhsenHFunctions(TestCase):
 
     def test_temperature_raw_conversion(self):
         """

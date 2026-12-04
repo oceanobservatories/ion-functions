@@ -6,8 +6,9 @@
 @brief Unit tests for met_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase, as_scalar
+from unittest import TestCase
+
+from ion_functions.test.utils import as_scalar
 
 import numpy as np
 import datetime as dt
@@ -68,8 +69,7 @@ import ion_functions.data.met_functions as mb
 """
 
 
-@attr('UNIT', group='func')
-class TestMetFunctionsUnit(BaseUnitTestCase):
+class TestMetFunctionsUnit(TestCase):
 
     def setUp(self):
         """

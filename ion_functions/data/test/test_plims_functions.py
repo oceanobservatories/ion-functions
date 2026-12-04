@@ -7,15 +7,11 @@
 @brief Unit tests for plims_functions module
 """
 
-from nose.plugins.attrib import attr
-
 from ion_functions.data import plims_functions as plimsfunc
-from ion_functions.test.base_test import BaseUnitTestCase
-from nose.plugins.attrib import attr
+from unittest import TestCase
 import numpy as np
 
-@attr('UNIT', group='func')
-class TestPlimsFunctionsUnit(BaseUnitTestCase):
+class TestPlimsFunctionsUnit(TestCase):
     # Test the flow_rate function
     def test_plims_flow_rate(self):
         """
