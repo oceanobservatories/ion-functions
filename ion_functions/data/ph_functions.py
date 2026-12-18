@@ -6,7 +6,6 @@ Sunburst SAMI-II pH instrument (PHSEN).
 
 # imports
 import numpy as np
-import scipy as sp
 
 
 def ph_434_intensity(light):
@@ -256,12 +255,12 @@ def ph_calc_phwater(ref, light, therm, ea434, eb434, ea578, eb578,
     int578 = light[:, :, 3]   # signal intensity, 578 nm (PH578SI_L0)
 
     # Absorbance
-    A434 = -sp.log10(int434 / ref434)
-    A434blank = -sp.log10(blank434)
+    A434 = -np.emath.log10(int434 / ref434)
+    A434blank = -np.emath.log10(blank434)
     abs434 = A434 - A434blank
 
-    A578 = -sp.log10(int578 / ref578)
-    A578blank = -sp.log10(blank578)
+    A578 = -np.emath.log10(int578 / ref578)
+    A578blank = -np.emath.log10(blank578)
     abs578 = A578 - A578blank
 
     R = abs578 / abs434
@@ -286,7 +285,7 @@ def ph_calc_phwater(ref, light, therm, ea434, eb434, ea578, eb578,
     HI = (abs434 * Eb578 - abs578 * Eb434) / (Ea434 * Eb578 - Eb434 * Ea578)
     I = (abs578 * Ea434 - abs434 * Ea578) / (Ea434 * Eb578 - Eb434 * Ea578)
     IndConc = HI + I
-    pointph = np.real(pKa + sp.log10(V1 / V2))
+    pointph = np.real(pKa + np.emath.log10(V1 / V2))
 
     # determine the most linear region of points for pH of seawater
     # calculation, skipping the first 5 points.

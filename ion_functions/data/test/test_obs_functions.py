@@ -5,15 +5,13 @@
 @author Christopher Wingard
 @brief Unit tests for obs_functions module
 """
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data import obs_functions as obs
 
 
-@attr('UNIT', group='func')
-class TestOBSFunctionsUnit(BaseUnitTestCase):
+class TestOBSFunctionsUnit(TestCase):
 
     def setUp(self):
         # setup the test values

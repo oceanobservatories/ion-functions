@@ -255,7 +255,7 @@ $$I = \frac{19.924 \times S}{1000 - 1.005 \times S}$$
 
 **Debye-H&uuml;ckel constant** (Khoo et al. 1977):
 
-$$A_{DH} = 3.4286 \times 10^{-6} \times t^2 + 6.7503 \times 10^{-4} \times t + 0.49172143$$
+$$A_{DH} = 3.4286 \times 10^{-6} \times t^2 + 6.7524 \times 10^{-4} \times t + 0.49172143$$
 
 **HCl activity coefficient -- temperature only** (Khoo et al. 1977):
 
@@ -263,7 +263,7 @@ $$\log(\gamma_{\pm\text{HCl}})_T = \frac{-A_{DH} \times \sqrt{I}}{1 + 1.394 \tim
 
 **Partial molal volume of HCl** (Millero 1983):
 
-$$\bar{V}_\text{HCl} = 17.85 + 0.1044 \times t - 0.0001316 \times t^2$$
+$$\bar{V}_\text{HCl} = 17.85 + 0.1044 \times t - 0.001316 \times t^2$$
 
 **HCl activity coefficient -- temperature and pressure** (Johnson et al. 2017):
 
@@ -381,6 +381,7 @@ See the [Deep SeapHOx V2 instrument notes](../seaphox.md) for how the pH, CTD, a
 |---|---|---|
 | 2026-01-21 | Samuel Dahlberg | Initial code, adapted from Christopher Wingard's ph_total in cgsn-processing |
 | 2026-04-20 | Christopher Wingard | Converted to NumPy docstring format; updated documentation |
+| 2026-12-02 | Christopher Wingard | Corrected the V_HCl and A_DH coefficients to match Sea-Bird AN99 (Redmine #16368) |
 
 ---
 

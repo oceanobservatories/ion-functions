@@ -66,14 +66,9 @@ def replace_fill_with_nan(instrument_fillvalue, *args):
     # established. as a result many use core python scalars to represent single-valued
     # parameters ( for example: lat = 45.0 instead of lat = np.array([45.0]) ). because of
     # this, for compatibility input arguments that are core python scalars will be supported.
-    args = np.atleast_1d(*args)
-    # the output of this last statement is a list, UNLESS there is only one element,
-    # in which case instead of a list of one element the element itself is returned.
-
-    # if args consists of a single element make it into a list so that when it is indexed,
-    # the index refers to the element itself instead of the element's subelements.
-    if not isinstance(args, list):
-        args = [args]
+    # convert each argument separately so args is always a list of arrays; np.atleast_1d(*args)
+    # returns a list (NumPy 1.x) or a tuple (NumPy 2.x), or a bare array for a single argument.
+    args = [np.atleast_1d(arg) for arg in args]
 
     # the first fill value to be checked will be the system fillvalue
     all_fillvalues = np.array([SYSTEM_FILLVALUE])

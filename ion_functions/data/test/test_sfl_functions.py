@@ -7,8 +7,7 @@
 @brief Unit tests for sfl_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data import sfl_functions as sflfunc
@@ -23,8 +22,7 @@ SYSTEM_FILLVALUE = -999999999
 fill_value = np.nan
 
 
-@attr('UNIT', group='func')
-class TestSFLFunctionsUnit(BaseUnitTestCase):
+class TestSFLFunctionsUnit(TestCase):
 
     def test_sfl_thsph_L2_products(self):
         """

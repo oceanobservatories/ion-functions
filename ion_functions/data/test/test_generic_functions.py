@@ -7,8 +7,7 @@
 @brief Unit tests for generic_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.data import generic_functions as gfunc
@@ -20,8 +19,7 @@ INST_FILLVALUE = -32768
 ZERO_FILLVALUE = 0
 
 
-@attr('UNIT', group='func')
-class TestGenericFunctionsUnit(BaseUnitTestCase):
+class TestGenericFunctionsUnit(TestCase):
 
     def test_replace_fill_with_nan_with_vectortime_variables(self):
         """
@@ -487,7 +485,8 @@ class TestGenericFunctionsUnit(BaseUnitTestCase):
                                    3359763506.2082224,
                                    3575049755.4380851])
 
-        output = gfunc.ntp_timestamps - 2208988800
+        with self.assertWarns(DeprecationWarning):
+            output = gfunc.ntp_to_unix_time(ntp_timestamps)
 
         check_values = np.array([967747950.735861,
                                  1150774706.2082224,

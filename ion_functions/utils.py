@@ -240,7 +240,7 @@ def islogical(inflags):
         
     """
     inflags = np.atleast_1d(inflags)
-    flag = (all(np.in1d(inflags.flatten(), [0,1])) and
+    flag = (all(np.isin(inflags.flatten(), [0, 1])) and
             all(isinstance(n, np.int8) for n in inflags.flatten()))
     return flag
 

@@ -4,10 +4,10 @@
 '''
 import numpy as np
 
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 from ion_functions.data.interpolation import polyval_calibration, secondary_interpolation
 
-class TestInterpolation(BaseUnitTestCase):
+class TestInterpolation(TestCase):
     def test_basic_polyval(self):
         '''
         Ensures that the polyval evaluation for secondary calibrations work
@@ -39,7 +39,5 @@ class TestInterpolation(BaseUnitTestCase):
                               38.,     42.,     46.,     50.,     np.nan,  np.nan,  
                               np.nan,  np.nan], dtype='<f4')
         np.testing.assert_allclose(interpolated,expected)
-
-
 
 

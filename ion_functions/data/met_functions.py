@@ -2114,7 +2114,7 @@ def warmlayer(rain_rate, timestamp, lon, ztmpwat, tC_sea, wnd, zwindsp, tC_air, 
                     if qcol_ac + qjoule > 0.0:   # Compute warm-layer depth
                         tkpwp = np.minimum(max_pwp,
                                            ctd1[ii] * tau_ac / np.sqrt(qcol_ac + qjoule))
-                tk_pwp[ii] = tkpwp
+                tk_pwp[ii] = tkpwp.item()  # coare35vn returns 1-element arrays
             else:                                # warm layer wiped out
                 fxp = 0.75
                 tk_pwp[ii] = max_pwp
@@ -2124,7 +2124,7 @@ def warmlayer(rain_rate, timestamp, lon, ztmpwat, tC_sea, wnd, zwindsp, tC_air, 
 
             #*******  compute dt_warm  ******
             if qcol_ac > 0.0:
-                dt_wrm[ii] = ctd2[ii] * (qcol_ac)**1.5 / tau_ac
+                dt_wrm[ii] = (ctd2[ii] * (qcol_ac)**1.5 / tau_ac).item()
             else:
                 dt_wrm[ii] = 0.0
 

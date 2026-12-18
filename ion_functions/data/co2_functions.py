@@ -33,7 +33,7 @@ def pco2_abs434_ratio(light):
     Notes
     -----
     Extracts column index 6 from the instrument light measurement array.
-    This L0 value is used by pco2_blank and pco2_calc_pco2 to compute
+    This L0 value is used by pco2_calc_pco2 to compute
     the blank-corrected absorbance at 434 nm.
     """
     light = np.atleast_2d(light)
@@ -59,7 +59,7 @@ def pco2_abs620_ratio(light):
     Notes
     -----
     Extracts column index 7 from the instrument light measurement array.
-    This L0 value is used by pco2_blank and pco2_calc_pco2 to compute
+    This L0 value is used by pco2_calc_pco2 to compute
     the blank-corrected absorbance at 620 nm.
     """
     light = np.atleast_2d(light)
@@ -83,10 +83,10 @@ def pco2_blank(raw_blank):
 
     Notes
     -----
-    Divides raw blank counts by 16384 (2^14) to normalize to a
-    dimensionless ratio consistent with the blank-correction step in
-    pco2_calc_pco2. This normalization reflects the vendor-corrected
-    algorithm as of 2018.
+    Divides raw blank counts by 16384 (2^14) to give a dimensionless
+    blank, following the vendor's revised code (2018). pco2_pco2wat and
+    pco2_calc_pco2 take the raw blank counts (CO2ABS1_L0, CO2ABS2_L0),
+    not this normalized value.
     """
     blank = raw_blank / 16384.
     return blank
@@ -269,9 +269,9 @@ def pco2_calc_pco2(light, therm, ea434, eb434, ea620, eb620,
     calc : array_like
         Calibration coefficient 8.
     a434blank : array_like
-        Normalized blank at 434 nm (from pco2_blank) [unitless].
+        Blank measurement at 434 nm (CO2ABS1_L0) [counts].
     a620blank : array_like
-        Normalized blank at 620 nm (from pco2_blank) [unitless].
+        Blank measurement at 620 nm (CO2ABS2_L0) [counts].
 
     Returns
     -------

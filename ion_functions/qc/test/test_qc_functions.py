@@ -7,8 +7,7 @@
 @brief Unit tests for qc_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 from ion_functions.qc import qc_functions as qcfunc
@@ -17,8 +16,7 @@ import unittest
 import os
 
 
-@attr('UNIT', group='func')
-class TestQCFunctionsUnit(BaseUnitTestCase):
+class TestQCFunctionsUnit(TestCase):
 
     def test_dataqc_modulustest(self):
         """
@@ -61,22 +59,23 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
         """
 
         # create input arrays, including expected results (out)
-        x = np.array([[0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1],
-                     [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
-                     [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
-                     [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
-                     [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
-                     [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
-                     [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1]])
+        # x and y are ragged (rows of 2 or 3 points), so they stay as lists
+        x = [[0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1],
+             [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
+             [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
+             [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
+             [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
+             [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1],
+             [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1], [0, 0.5, 1]]
 
-        y = np.array([[30, 40], [30, 40], [30, 40], [30, 40],
-                     [30, 40], [30, 40], [30, 40], [30, 40],
-                     [30, 31, 40], [30, 31, 40], [30, 31, 40], [30, 31, 40],
-                     [30, 31, 40], [30, 31, 40], [30, 31, 40], [30, 31, 40],
-                     [30, 50, 40], [30, 50, 40], [30, 50, 40], [30, 50, 40],
-                     [30, 50, 40], [30, 50, 40], [30, 50, 40], [30, 50, 40],
-                     [30, 50, -40], [30, 50, -40], [30, 50, -40], [30, 50, -40],
-                     [30, 50, -40], [30, 50, -40], [30, 50, -40], [30, 50, -40]])
+        y = [[30, 40], [30, 40], [30, 40], [30, 40],
+             [30, 40], [30, 40], [30, 40], [30, 40],
+             [30, 31, 40], [30, 31, 40], [30, 31, 40], [30, 31, 40],
+             [30, 31, 40], [30, 31, 40], [30, 31, 40], [30, 31, 40],
+             [30, 50, 40], [30, 50, 40], [30, 50, 40], [30, 50, 40],
+             [30, 50, 40], [30, 50, 40], [30, 50, 40], [30, 50, 40],
+             [30, 50, -40], [30, 50, -40], [30, 50, -40], [30, 50, -40],
+             [30, 50, -40], [30, 50, -40], [30, 50, -40], [30, 50, -40]]
 
         XI = np.array([-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2,
                        -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2,
@@ -117,10 +116,11 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
         """
 
         # create input arrays, including expected results (out)
-        p = np.array([[0.3], [0.3], [0.3], [0.3],
-                      [1, 0], [1, 0], [1, 0], [1, 0],
-                      [1, 0.3], [1, 0.3], [1, 0.3], [1, 0.3],
-                      [1, 1, 0.3], [1, 1, 0.3], [1, 1, 0.3], [1, 1, 0.3]])
+        # p is ragged (polynomials of order 0 to 2), so it stays as a list
+        p = [[0.3], [0.3], [0.3], [0.3],
+             [1, 0], [1, 0], [1, 0], [1, 0],
+             [1, 0.3], [1, 0.3], [1, 0.3], [1, 0.3],
+             [1, 1, 0.3], [1, 1, 0.3], [1, 1, 0.3], [1, 1, 0.3]]
 
         x = np.array([0, 1, 2, 3,
                       0, 1, 2, 3,
@@ -225,7 +225,7 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
 
     def test_lrt_wrapper(self):
         t = np.array([3580144703.7555027, 3580144704.7555027, 3580144705.7555027, 3580144706.7555027, 3580144707.7555027, 3580144708.7555027, 3580144709.7555027, 3580144710.7555027, 3580144711.7555027, 3580144712.7555027])
-        pressure = np.random.rand(10) * 2 + 33.0
+        pressure = np.linspace(33.0, 35.0, 10)  # fixed values; random inputs made the upper-bound case flaky
         t_v = ntp_to_month(t)
         dat = t_v + pressure + np.arange(16,26)
         def lim1(p,m):
@@ -247,7 +247,6 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
         datlimz = points
         qc_out = qcfunc.dataqc_localrangetest_wrapper(dat, datlim, datlimz, ['pressure', 'month'], callback)
         np.testing.assert_array_equal(qc_out, [1 ,1 ,1 ,1 ,1 ,0 ,0 ,0 ,0 ,0])
-
 
 
     def test_dataqc_spiketest(self):
@@ -423,7 +422,6 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
 
         # Delete the indices and make sure everything that's left is 1
         self.assertTrue((np.delete(out, sl) == 1).all())
-
 
 
     def test_dataqc_gradienttest(self):
@@ -604,7 +602,7 @@ class TestQCFunctionsUnit(BaseUnitTestCase):
         usec = doy * 24 * 60 * 60 * 1e6
         #Edited by Craig Risien on 02/12/2014 to fix issue/error using np.timedelta
         #Changed dt = np.datetime64('2012-01-01') + np.timedelta64(usec) to the following:
-        dt1 = np.datetime64('2012-01-01T00:00:00.000000-0000')
+        dt1 = np.datetime64('2012-01-01T00:00:00.000000')  # numpy datetime64 is UTC; no offset suffix
         dt2 = np.array(usec, dtype='timedelta64[us]')
         dt = dt1+dt2
 

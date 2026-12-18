@@ -7,16 +7,14 @@
 @brief Unit tests for msp_functions module
 """
 
-from nose.plugins.attrib import attr
-from ion_functions.test.base_test import BaseUnitTestCase
+from unittest import TestCase
 
 import numpy as np
 import ion_functions.data.msp_functions as msp
 import ion_functions.data.test.test_msp_functions_data as data
 
 
-@attr('UNIT', group='func')
-class TestMspFunctionsUnit(BaseUnitTestCase):
+class TestMspFunctionsUnit(TestCase):
 
     def test_massp_gas_concs(self):
                 """
