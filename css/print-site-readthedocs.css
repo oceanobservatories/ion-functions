@@ -1,0 +1,28 @@
+/* Print styles for readthedocs theme  */
+
+#print-site-banner { 
+    padding-top: 1em;
+ }
+
+
+ /* Table of contents, proper padding */
+.print-page-toc-title {
+    padding-bottom: 0em;
+    margin-bottom: 1em;
+}
+
+@page {
+
+    /* 
+        Note this CSS file is added to all MkDocs pages
+        So this @page logic will affect print of all pages
+    */
+
+    size: a4 portrait;
+    margin: 15mm 10mm 15mm 10mm;
+    counter-increment: page;
+
+    @bottom-right {
+        content: 'Page ' counter(page);
+    }
+}
